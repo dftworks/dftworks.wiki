@@ -15,7 +15,7 @@ $$
 \langle \vec{k} + \vec{G} | \vec{k} + \vec{G} \rangle_{\Omega} = \frac{1}{\Omega} \int_{\Omega} e^{-i (\vec{k} + \vec{G}) \cdot \vec{r}} e^{i (\vec{k} + \vec{G}) \cdot \vec{r}} d\vec{r} = 1
 $$
 
-## Expansion Coefficient \($C_{n\vec{k}}$\) using Fourier Transform
+## Expansion using Fourier Transform
 $$
 u_{n\vec{k}} (\vec{r}) = \frac{1}{\sqrt{\Omega}} \sum_{\vec{G}} C_{n\vec{k}} (\vec{G})  e^{i \vec{G} \cdot \vec{r}} \quad \text{(FFT backward)}
 $$
