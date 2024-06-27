@@ -27,6 +27,10 @@ C_{n\vec{k}} (\vec{G}) = \frac{1}{\sqrt{\Omega}} \int_{\Omega} u_{n\vec{k}} (\ve
 $$
 
 $$
+=\frac{1}{\sqrt{\Omega}} \sum_{j} \frac{\Omega}{N_{\text{FFT}}} u_{n\vec{k}} (\vec{r}_j) e^{-i \vec{G} \cdot \vec{r}_j} 
+$$
+
+$$
 = \frac{\sqrt{\Omega}}{N_{\text{FFT}}} \sum_{j} u_{n\vec{k}} (\vec{r}_j) e^{-i \vec{G} \cdot \vec{r}_j} \quad \text{(FFT forward)}
 $$
 
