@@ -18,9 +18,9 @@ HSE06 (Heyd-Scuseria-Ernzerhof 2006) is a screened hybrid functional that:
 
 The HSE06 exchange-correlation functional is:
 
-$$
-E_{xc}^{HSE} = \alpha E_x^{HF,SR}(\omega) + (1-\alpha) E_x^{PBE,SR}(\omega) + E_x^{PBE,LR}(\omega) + E_c^{PBE}
-$$
+```
+E_xc^HSE = α E_x^HF,SR(ω) + (1-α) E_x^PBE,SR(ω) + E_x^PBE,LR(ω) + E_c^PBE
+```
 
 where:
 - α = 0.25 (mixing parameter)

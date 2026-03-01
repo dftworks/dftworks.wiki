@@ -17,9 +17,9 @@ The DFT+U method adds an on-site Hubbard U correction to improve the treatment o
 
 The DFT+U method adds a correction term to the DFT energy functional:
 
-$$
-E_{DFT+U} = E_{DFT} + E_{U}
-$$
+```
+E_DFT+U = E_DFT + E_U
+```
 
 The Hubbard correction E_U penalizes fractional occupations of localized orbitals, encouraging integer occupations and reducing self-interaction error.
 
@@ -27,9 +27,9 @@ The Hubbard correction E_U penalizes fractional occupations of localized orbital
 
 dftworks implements the simplified Dudarev approach:
 
-$$
-E_U = \frac{U_{eff}}{2} \sum_{I,\sigma} \text{Tr}[\rho_{I\sigma}(1-\rho_{I\sigma})]
-$$
+```
+E_U = (U_eff/2) Σ_I,σ Tr[ρ_I,σ (1 - ρ_I,σ)]
+```
 
 where:
 - U_eff = U - J (effective Hubbard parameter)
