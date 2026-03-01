@@ -17,9 +17,9 @@ The DFT+U method adds an on-site Hubbard U correction to improve the treatment o
 
 The DFT+U method adds a correction term to the DFT energy functional:
 
-```
-E_DFT+U = E_DFT + E_U
-```
+$$
+E_{\mathrm{DFT}+U} = E_{\mathrm{DFT}} + E_U
+$$
 
 The Hubbard correction E_U penalizes fractional occupations of localized orbitals, encouraging integer occupations and reducing self-interaction error.
 
@@ -27,9 +27,9 @@ The Hubbard correction E_U penalizes fractional occupations of localized orbital
 
 dftworks implements the simplified Dudarev approach:
 
-```
-E_U = (U_eff/2) Σ_I,σ Tr[ρ_I,σ (1 - ρ_I,σ)]
-```
+$$
+E_U = \frac{U_{\mathrm{eff}}}{2} \sum_{I,\sigma} \operatorname{Tr}\left[\rho_{I,\sigma} \left(1 - \rho_{I,\sigma}\right)\right]
+$$
 
 where:
 - U_eff = U - J (effective Hubbard parameter)
@@ -37,7 +37,7 @@ where:
 - U is the Hubbard U parameter
 - J is the exchange parameter
 
-The Dudarev form depends only on U_eff = U - J, not on U and J separately.
+The Dudarev form depends only on $U_{\mathrm{eff}} = U - J$, not on $U$ and $J$ separately.
 
 ## Implementation in dftworks
 
@@ -81,7 +81,7 @@ spin_scheme = collinear  # Often needed for correlated systems
 - `hubbard_l`: Angular momentum quantum number (2 for d orbitals, 3 for f orbitals)
 - `hubbard_u`: Hubbard U parameter in eV
 - `hubbard_j`: Exchange parameter J in eV
-- Effective U: U_eff = U - J
+- Effective U: $U_{\mathrm{eff}} = U - J$
 
 ### Species Label
 

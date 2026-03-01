@@ -10,9 +10,9 @@ Density Functional Theory is a quantum mechanical method for calculating the ele
 
 The practical implementation of DFT uses the Kohn-Sham approach, which maps the interacting many-electron system to a system of non-interacting electrons moving in an effective potential:
 
-```
-[-1/2 ∇² + V_eff(r)] ψ_n,k(r) = ε_n,k ψ_n,k(r)
-```
+$$
+\left[-\frac{1}{2} \nabla^2 + V_{\mathrm{eff}}(r)\right] \psi_{n,\mathbf{k}}(r) = \varepsilon_{n,\mathbf{k}} \psi_{n,\mathbf{k}}(r)
+$$
 
 The effective potential includes:
 - External potential (electron-ion interaction)
@@ -37,9 +37,9 @@ dftworks uses a plane-wave basis set to expand the electronic wavefunctions. Thi
 
 The Kohn-Sham orbitals are expanded in a plane-wave basis:
 
-```
-|Ψ_n,k⟩ = Σ_G C_n,k(G) |k + G⟩
-```
+$$
+\left| \Psi_{n,\mathbf{k}} \right\rangle = \sum_{\mathbf{G}} C_{n,\mathbf{k}}(\mathbf{G}) \left| \mathbf{k} + \mathbf{G} \right\rangle
+$$
 
 where:
 - **k** is the Bloch wave vector
@@ -50,9 +50,9 @@ where:
 
 Each plane wave is defined as:
 
-```
-|k + G⟩ = (1/√Ω) exp[i(k + G)·r]
-```
+$$
+\left| \mathbf{k} + \mathbf{G} \right\rangle = \frac{1}{\sqrt{\Omega}} e^{i(\mathbf{k} + \mathbf{G}) \cdot \mathbf{r}}
+$$
 
 where Ω is the unit cell volume.
 
@@ -60,15 +60,17 @@ where Ω is the unit cell volume.
 
 Plane waves satisfy the orthonormality condition:
 
-```
-⟨k + G | k + G'⟩_Ω = δ_G,G'
-```
+$$
+\left\langle \mathbf{k} + \mathbf{G} \middle| \mathbf{k} + \mathbf{G}' \right\rangle_\Omega = \delta_{\mathbf{G},\mathbf{G}'}
+$$
 
 Specifically:
 
-```
-⟨k + G | k + G⟩_Ω = (1/Ω) ∫_Ω exp[-i(k+G)·r] exp[i(k+G)·r] dr = 1
-```
+$$
+\left\langle \mathbf{k} + \mathbf{G} \middle| \mathbf{k} + \mathbf{G} \right\rangle_\Omega
+= \frac{1}{\Omega} \int_\Omega e^{-i(\mathbf{k}+\mathbf{G}) \cdot \mathbf{r}} e^{i(\mathbf{k}+\mathbf{G}) \cdot \mathbf{r}} d\mathbf{r}
+= 1
+$$
 
 ### Fast Fourier Transform (FFT)
 
@@ -76,29 +78,31 @@ The plane-wave basis enables efficient transformations between real and reciproc
 
 **Forward transform** (real → reciprocal):
 
-```
-C_n,k(G) = (1/√Ω) ∫_Ω u_n,k(r) exp(-iG·r) dr
-```
+$$
+C_{n,\mathbf{k}}(\mathbf{G}) = \frac{1}{\sqrt{\Omega}} \int_\Omega u_{n,\mathbf{k}}(\mathbf{r}) e^{-i\mathbf{G}\cdot \mathbf{r}} d\mathbf{r}
+$$
 
 Discretized:
 
-```
-C_n,k(G) = (√Ω/N_FFT) Σ_j u_n,k(r_j) exp(-iG·r_j)    [FFT forward]
-```
+$$
+C_{n,\mathbf{k}}(\mathbf{G}) = \frac{\sqrt{\Omega}}{N_{\mathrm{FFT}}} \sum_j u_{n,\mathbf{k}}(\mathbf{r}_j) e^{-i\mathbf{G}\cdot \mathbf{r}_j}
+\quad\text{[FFT forward]}
+$$
 
 **Backward transform** (reciprocal → real):
 
-```
-u_n,k(r) = (1/√Ω) Σ_G C_n,k(G) exp(iG·r)    [FFT backward]
-```
+$$
+u_{n,\mathbf{k}}(\mathbf{r}) = \frac{1}{\sqrt{\Omega}} \sum_{\mathbf{G}} C_{n,\mathbf{k}}(\mathbf{G}) e^{i\mathbf{G}\cdot \mathbf{r}}
+\quad\text{[FFT backward]}
+$$
 
 ### Wavefunction Normalization
 
 The Kohn-Sham orbitals are normalized such that:
 
-```
-∫_Ω |u_n,k(r)|² dr = Σ_G |C_n,k(G)|² = 1
-```
+$$
+\int_\Omega |u_{n,\mathbf{k}}(\mathbf{r})|^2 d\mathbf{r} = \sum_{\mathbf{G}} |C_{n,\mathbf{k}}(\mathbf{G})|^2 = 1
+$$
 
 This condition ensures that the probability of finding the electron in the unit cell is unity.
 
@@ -106,9 +110,9 @@ This condition ensures that the probability of finding the electron in the unit 
 
 The plane-wave basis is truncated by an energy cutoff E_cut:
 
-```
-(1/2)|k + G|² ≤ E_cut
-```
+$$
+\frac{1}{2} |\mathbf{k} + \mathbf{G}|^2 \le E_{\text{cut}}
+$$
 
 Only plane waves with kinetic energy below this cutoff are included in the basis set. Convergence of results with respect to E_cut must be verified.
 
@@ -173,11 +177,11 @@ The XC energy depends on the density and its gradient. Common GGA functionals in
 
 dftworks supports HSE06, a screened hybrid functional that includes a fraction of exact exchange:
 
-```
-E_xc^HSE = α E_x^HF,SR(ω) + (1-α) E_x^PBE,SR(ω) + E_x^PBE,LR(ω) + E_c^PBE
-```
+$$
+E_{\mathrm{xc}}^{\mathrm{HSE}} = \alpha E_{x}^{\mathrm{HF,SR}}(\omega) + (1 - \alpha) E_{x}^{\mathrm{PBE,SR}}(\omega) + E_{x}^{\mathrm{PBE,LR}}(\omega) + E_{c}^{\mathrm{PBE}}
+$$
 
-where α = 0.25 and ω = 0.11 bohr⁻¹ for standard HSE06.
+where $\alpha = 0.25$ and $\omega = 0.11\ \text{bohr}^{-1}$ for standard HSE06.
 
 ## Beyond Standard DFT
 
@@ -185,11 +189,11 @@ where α = 0.25 and ω = 0.11 bohr⁻¹ for standard HSE06.
 
 For strongly correlated systems (transition metals, rare earths), an on-site Hubbard U correction can be added:
 
-```
-E_DFT+U = E_DFT + (U_eff/2) Σ_I,σ Tr[ρ_I,σ (1 - ρ_I,σ)]
-```
+$$
+E_{\mathrm{DFT}+U} = E_{\mathrm{DFT}} + \frac{U_{\mathrm{eff}}}{2} \sum_{I,\sigma} \operatorname{Tr}\left[\rho_{I,\sigma} \left(1 - \rho_{I,\sigma}\right)\right]
+$$
 
-where U_eff = U - J (Dudarev formulation).
+where $U_{\mathrm{eff}} = U - J$ (Dudarev formulation).
 
 ### Van der Waals Corrections
 
