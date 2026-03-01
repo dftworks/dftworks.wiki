@@ -28,7 +28,7 @@ The Hubbard correction E_U penalizes fractional occupations of localized orbital
 dftworks implements the simplified Dudarev approach:
 
 $$
-E_U = \frac{U_{\mathrm{eff}}}{2} \sum_{I,\sigma} \operatorname{Tr}\left[\rho_{I,\sigma} \left(1 - \rho_{I,\sigma}\right)\right]
+E_U = \frac{U_{\mathrm{eff}}}{2} \sum_{I,\sigma} \mathrm{Tr}\left[\rho_{I,\sigma} \left(1 - \rho_{I,\sigma}\right)\right]
 $$
 
 where:

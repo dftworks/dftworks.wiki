@@ -190,7 +190,7 @@ where $\alpha = 0.25$ and $\omega = 0.11\ \text{bohr}^{-1}$ for standard HSE06.
 For strongly correlated systems (transition metals, rare earths), an on-site Hubbard U correction can be added:
 
 $$
-E_{\mathrm{DFT}+U} = E_{\mathrm{DFT}} + \frac{U_{\mathrm{eff}}}{2} \sum_{I,\sigma} \operatorname{Tr}\left[\rho_{I,\sigma} \left(1 - \rho_{I,\sigma}\right)\right]
+E_{\mathrm{DFT}+U} = E_{\mathrm{DFT}} + \frac{U_{\mathrm{eff}}}{2} \sum_{I,\sigma} \mathrm{Tr}\left[\rho_{I,\sigma} \left(1 - \rho_{I,\sigma}\right)\right]
 $$
 
 where $U_{\mathrm{eff}} = U - J$ (Dudarev formulation).
