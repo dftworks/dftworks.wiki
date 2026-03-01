@@ -42,9 +42,9 @@ $$
 $$
 
 where:
-- $\vec{k}$ is the Bloch wave vector
-- $\vec{G}$ are reciprocal lattice vectors
-- $C_{n\vec{k}}(\vec{G})$ are expansion coefficients
+- **k** is the Bloch wave vector
+- **G** are reciprocal lattice vectors
+- C_n,k(G) are expansion coefficients
 
 ### Plane Wave Function
 
@@ -54,7 +54,7 @@ $$
 |\vec{k} + \vec{G} \rangle = \frac{1}{\sqrt{\Omega}} e^{i (\vec{k} + \vec{G}) \cdot \vec{r}}
 $$
 
-where $\Omega$ is the unit cell volume.
+where Ω is the unit cell volume.
 
 ### Normalization Condition
 
@@ -100,13 +100,13 @@ This condition ensures that the probability of finding the electron in the unit 
 
 ### Energy Cutoff
 
-The plane-wave basis is truncated by an energy cutoff $E_{\text{cut}}$:
+The plane-wave basis is truncated by an energy cutoff E_cut:
 
 $$
 \frac{1}{2}|\vec{k} + \vec{G}|^2 \leq E_{\text{cut}}
 $$
 
-Only plane waves with kinetic energy below this cutoff are included in the basis set. Convergence of results with respect to $E_{\text{cut}}$ must be verified.
+Only plane waves with kinetic energy below this cutoff are included in the basis set. Convergence of results with respect to E_cut must be verified.
 
 ## Pseudopotentials
 
@@ -128,7 +128,7 @@ dftworks supports norm-conserving pseudopotentials in UPF format. Key properties
 
 ## Brillouin Zone Sampling
 
-For crystalline systems, electronic states are labeled by crystal momentum $\vec{k}$. The Brillouin zone is sampled using a discrete k-point mesh.
+For crystalline systems, electronic states are labeled by crystal momentum **k**. The Brillouin zone is sampled using a discrete k-point mesh.
 
 ### k-point Meshes
 

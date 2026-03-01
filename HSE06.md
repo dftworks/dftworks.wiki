@@ -23,8 +23,8 @@ E_{xc}^{HSE} = \alpha E_x^{HF,SR}(\omega) + (1-\alpha) E_x^{PBE,SR}(\omega) + E_
 $$
 
 where:
-- $\alpha$ = 0.25 (mixing parameter)
-- $\omega$ = 0.11 bohr⁻¹ (screening parameter)
+- α = 0.25 (mixing parameter)
+- ω = 0.11 bohr⁻¹ (screening parameter)
 - SR/LR = short-range/long-range
 - HF = Hartree-Fock (exact exchange)
 - PBE = Perdew-Burke-Ernzerhof

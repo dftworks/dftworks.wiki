@@ -21,7 +21,7 @@ $$
 E_{DFT+U} = E_{DFT} + E_{U}
 $$
 
-The Hubbard correction $E_U$ penalizes fractional occupations of localized orbitals, encouraging integer occupations and reducing self-interaction error.
+The Hubbard correction E_U penalizes fractional occupations of localized orbitals, encouraging integer occupations and reducing self-interaction error.
 
 ### Dudarev Formulation
 
@@ -32,12 +32,12 @@ E_U = \frac{U_{eff}}{2} \sum_{I,\sigma} \text{Tr}[\rho_{I\sigma}(1-\rho_{I\sigma
 $$
 
 where:
-- $U_{eff} = U - J$ (effective Hubbard parameter)
-- $\rho_{I\sigma}$ is the occupation matrix for atom I and spin σ
+- U_eff = U - J (effective Hubbard parameter)
+- ρ_Iσ is the occupation matrix for atom I and spin σ
 - U is the Hubbard U parameter
 - J is the exchange parameter
 
-The Dudarev form depends only on $U_{eff} = U - J$, not on U and J separately.
+The Dudarev form depends only on U_eff = U - J, not on U and J separately.
 
 ## Implementation in dftworks
 
@@ -81,7 +81,7 @@ spin_scheme = collinear  # Often needed for correlated systems
 - `hubbard_l`: Angular momentum quantum number (2 for d orbitals, 3 for f orbitals)
 - `hubbard_u`: Hubbard U parameter in eV
 - `hubbard_j`: Exchange parameter J in eV
-- Effective U: $U_{eff} = U - J$
+- Effective U: U_eff = U - J
 
 ### Species Label
 
@@ -219,8 +219,8 @@ Adjust U to reproduce experimental:
 
 ### Effective U
 
-Remember that only $U_{eff} = U - J$ matters in the Dudarev formulation. Often:
-- Set J = 0 and use $U_{eff}$ directly, or
+Remember that only U_eff = U - J matters in the Dudarev formulation. Often:
+- Set J = 0 and use U_eff directly, or
 - Use conventional U and J values from literature
 
 ## Convergence Considerations
