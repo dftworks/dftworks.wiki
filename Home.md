@@ -1,42 +1,56 @@
-# Plane Wave Basis Functions
+# Welcome to dftworks
 
-## Plane Wave Basis Expansion
-$$
-|\Psi_{n\vec{k}} \rangle = \sum_{\vec{G}} C_{n\vec{k}} (\vec{G}) |\vec{k} + \vec{G} \rangle
-$$
+**dftworks** is a plane-wave pseudopotential density functional theory (DFT) simulation package implemented in Rust, designed for efficient and accurate electronic structure calculations.
 
-## Plane Wave Function
-$$
-|\vec{k} + \vec{G} \rangle = \frac{1}{\sqrt{\Omega}} e^{i (\vec{k} + \vec{G}) \cdot \vec{r}}
-$$
+## Quick Navigation
 
-## Normalization Condition
-$$
-\langle \vec{k} + \vec{G} | \vec{k} + \vec{G} \rangle_{\Omega} = \frac{1}{\Omega} \int_{\Omega} e^{-i (\vec{k} + \vec{G}) \cdot \vec{r}} e^{i (\vec{k} + \vec{G}) \cdot \vec{r}} d\vec{r} = 1
-$$
+### Getting Started
+- **[Installation](Installation)** - Build and install dftworks
+- **[Getting Started](Getting-Started)** - Your first DFT calculation
+- **[Theory Background](Theory)** - DFT fundamentals and plane-wave basis
 
-## Expansion using Fourier Transform
-$$
-u_{n\vec{k}} (\vec{r}) = \frac{1}{\sqrt{\Omega}} \sum_{\vec{G}} C_{n\vec{k}} (\vec{G})  e^{i \vec{G} \cdot \vec{r}} \quad \text{(FFT backward)}
-$$
+### Core Features
+- **[SCF Calculations](SCF-Calculations)** - Self-consistent field calculations
+- **[Band Structure](Band-Structure)** - Electronic band structure calculations
+- **[Geometry Optimization](Geometry-Optimization)** - Structure relaxation with forces and stress
+- **[Density of States](Density-of-States)** - DOS calculations and analysis
 
-## Fourier Coefficients Calculation
+### Advanced Features
+- **[Wannier90 Interface](Wannier90-Interface)** - Maximally localized Wannier functions
+- **[DFT+U](DFT-U)** - Hubbard U corrections for correlated systems
+- **[HSE06 Hybrid Functional](HSE06)** - Screened hybrid functional calculations
+- **[Van der Waals](VdW-Corrections)** - Dispersion corrections
+- **[Spin Polarization](Spin-Polarization)** - Collinear and non-collinear magnetism
 
-$$
-C_{n\vec{k}} (\vec{G}) = \frac{1}{\sqrt{\Omega}} \int_{\Omega} u_{n\vec{k}} (\vec{r}) e^{-i \vec{G} \cdot \vec{r}} d\vec{r}
-$$
+### Workflow and Automation
+- **[Workflow Tool (dwf)](Workflow-dwf)** - Automated calculation pipelines
+- **[Input Files](Input-Files)** - Complete reference for input parameters
 
-$$
-=\frac{1}{\sqrt{\Omega}} \sum_{j} \frac{\Omega}{N_{\text{FFT}}} u_{n\vec{k}} (\vec{r}_j) e^{-i \vec{G} \cdot \vec{r}_j} 
-$$
+## Key Features
 
-$$
-= \frac{\sqrt{\Omega}}{N_{\text{FFT}}} \sum_{j} u_{n\vec{k}} (\vec{r}_j) e^{-i \vec{G} \cdot \vec{r}_j} \quad \text{(FFT forward)}
-$$
+- **Modern Implementation**: Written in Rust for performance, safety, and maintainability
+- **Plane-Wave Basis**: Efficient FFT-based methods with systematic convergence
+- **Pseudopotentials**: Support for UPF format pseudopotentials
+- **Parallel Computing**: MPI parallelization for large-scale calculations
+- **Symmetry Detection**: Automatic symmetry analysis and exploitation
+- **Flexible Workflows**: Command-line tools for complex calculation pipelines
 
-## Normalization Condition
-$$
-\int_{\Omega} |u_{n\vec{k}} (\vec{r})|^2 d\vec{r} = \sum_{\vec{G}} |C_{n\vec{k}} (\vec{G})|^2 = 1
-$$
+## Example Capabilities
 
-The normalization condition is that the probability of finding the electron in the unit cell is one.
+- Electronic structure of solids (metals, semiconductors, insulators)
+- Geometry optimization (atomic positions and lattice parameters)
+- Band structures and Fermi surfaces
+- Density of states and projected DOS
+- Wannier function construction
+- Strongly correlated systems (DFT+U)
+- Hybrid functional calculations
+
+## Project Information
+
+- **Repository**: [github.com/dftworks/dftworks](https://github.com/dftworks/dftworks)
+- **License**: See LICENSE file in the repository
+- **Language**: Rust
+
+## Contributing
+
+Contributions are welcome! Please refer to the main repository for contribution guidelines.
