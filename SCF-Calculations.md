@@ -39,6 +39,20 @@ eigen_solver = pcg
 spin_scheme = nonspin
 ```
 
+**Parameter meanings**:
+- `scf_max_iter`: Maximum SCF iteration count.
+- `energy_epsilon`: Convergence target for total-energy change (eV).
+- `eigval_epsilon`: Convergence target for maximum eigenvalue change (eV).
+- `scf_rho_mix_scheme`: Density-mixing method (here Broyden).
+- `scf_rho_mix_alpha`: Density-mixing strength.
+- `kpts_scheme`: k-point input mode (`kmesh` means read `in.kmesh`).
+- `ecut_wfc`: Plane-wave energy cutoff.
+- `nband`: Number of bands to solve.
+- `xc_scheme`: Exchange-correlation functional.
+- `pot_scheme`: Pseudopotential format.
+- `eigen_solver`: Diagonalization algorithm for the Kohn-Sham equations.
+- `spin_scheme`: Spin setup (`nonspin` for non-magnetic systems).
+
 ## SCF Convergence Control
 
 ### Convergence Criteria

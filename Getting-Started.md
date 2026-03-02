@@ -102,11 +102,26 @@ temperature = 0
 smearing_scheme = mp2
 ```
 
-**Key parameters**:
-- `ecut_wfc`: Plane-wave energy cutoff in Rydberg (400 Ry ≈ 27 eV)
-- `nband`: Number of bands to compute (for Si with 2 atoms: 8 valence electrons → 4 occupied bands, compute 8 for safety)
-- `xc_scheme`: Exchange-correlation functional (LDA Perdew-Zunger)
-- `eigen_solver`: Eigenvalue solver (pcg = preconditioned conjugate gradient)
+**Parameter reference**:
+
+| Parameter | Meaning |
+|-----------|---------|
+| `scf_max_iter` | Maximum number of SCF iterations before stopping. |
+| `scf_min_iter` | Minimum number of SCF iterations to run, even if convergence is reached early. |
+| `energy_epsilon` | SCF total-energy convergence threshold (eV). |
+| `eigval_epsilon` | SCF eigenvalue convergence threshold (eV). |
+| `scf_rho_mix_scheme` | Density-mixing algorithm used between SCF iterations (`broyden`, `linear`, etc.). |
+| `scf_rho_mix_alpha` | Main mixing strength; smaller values are more stable, larger values can converge faster. |
+| `scf_rho_mix_beta` | Preconditioning weight used by Broyden mixing. |
+| `kpts_scheme` | How k-points are supplied (here `kmesh`, so read from `in.kmesh`). |
+| `ecut_wfc` | Plane-wave kinetic-energy cutoff for the wavefunction basis. |
+| `nband` | Number of Kohn-Sham bands to solve. |
+| `spin_scheme` | Spin treatment (`nonspin` for non-magnetic, `collinear` for spin-polarized). |
+| `xc_scheme` | Exchange-correlation functional (`lda-pz`, `pbe`, `hse06`, etc.). |
+| `pot_scheme` | Pseudopotential file format/reader (`upf` for UPF pseudopotentials). |
+| `eigen_solver` | Eigenproblem solver used in each SCF step (`pcg`, `davidson`, etc.). |
+| `temperature` | Electronic smearing temperature (K), mainly for metals. |
+| `smearing_scheme` | Occupation smearing type (`mp2`, `mp1`, `gaussian`, `fd`). |
 
 ### Step 6: Run the Calculation
 
